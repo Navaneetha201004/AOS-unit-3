@@ -1,0 +1,21 @@
+# Clock Synchronization Simulation
+
+# Step 1: Define server and client clocks
+server = 100
+clients = [95, 97, 103]
+
+print("Server Clock =", server)
+print("-" * 40)
+
+# Step 2, 3 & 4: Compare and synchronize clocks
+for i in range(len(clients)):
+    print(f"Client {i+1} before sync = {clients[i]}")
+    
+    # Adjust client clock to match server
+    clients[i] = server
+    
+    print(f"Client {i+1} after sync = {clients[i]}")
+    print("-" * 40)
+
+# Final state
+print("\nFinal Client Clocks:", clients)

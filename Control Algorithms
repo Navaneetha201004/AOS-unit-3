@@ -1,0 +1,30 @@
+# Peterson's Algorithm Simulation for Mutual Exclusion
+
+# Step 1: Initialize flags and turn
+flag = [False, False]
+turn = 0
+
+def process(i):
+    global turn
+    j = 1 - i   # Other process
+
+    print(f"\nProcess {i} is requesting to enter critical section")
+
+    # Step 2 & 3: Entry section
+    flag[i] = True
+    turn = j
+
+    # Wait until the other process is not interested or it's this process's turn
+    while flag[j] and turn == j:
+        pass
+
+    # Critical Section
+    print(f"Process {i} is in critical section")
+
+    # Exit Section
+    flag[i] = False
+    print(f"Process {i} has left the critical section")
+
+# Simulate both processes
+process(0)
+process(1)

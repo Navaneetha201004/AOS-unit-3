@@ -1,0 +1,26 @@
+# Distributed Scheduling Simulation
+
+# Step 1: Define tasks and processor loads
+tasks = [5, 2, 7, 1, 4]   # Task execution times
+load = [0, 0, 0]          # Initial load of 3 processors
+
+print("Initial Processor Loads:", load)
+print("Tasks:", tasks)
+print("-" * 40)
+
+# Step 2 & 3: Assign each task to least loaded processor and update load
+for i, task in enumerate(tasks):
+    min_processor = load.index(min(load))   # Find least loaded processor
+    
+    # Assign task
+    print(f"Assigning Task {i+1} (Load={task}) to Processor {min_processor+1}")
+    
+    load[min_processor] += task             # Update load
+    
+    print("Updated Loads:", load)
+    print("-" * 40)
+
+# Step 4: Display final allocation
+print("\nFinal Processor Loads:")
+for i in range(len(load)):
+    print(f"Processor {i+1} Load = {load[i]}")
